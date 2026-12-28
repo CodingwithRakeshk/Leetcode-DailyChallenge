@@ -1,0 +1,167 @@
+======================================== Java ==============================================
+class Solution {
+    public int minLights(int[] lights) {
+        int n = lights.length;
+        int farthest_right = -1;
+        for (int i = 0; i < n; i++) { // left to right
+            if (lights[i] > 0) {    
+                farthest_right = Math.max(farthest_right, i + lights[i]);
+            } else if (i <= farthest_right) {
+                lights[i] = -1;
+            }
+        }  // 0 0 2 0 0 0
+        int farthest_left = n;
+        for (int i = n - 1; i >= 0; i--) { // right to left
+            if (lights[i] > 0) {
+                farthest_left = Math.min(farthest_left, i - lights[i]);
+            } else if (i >= farthest_left) {  // 0 0 0 2
+                lights[i] = -1;
+            }
+        }
+        int additional_bulbs = 0;
+        int i = 0;
+        while (i < n) {
+            if (lights[i] == 0) {
+                additional_bulbs++;
+                i += 3;  // 0 0 0 0 0
+            } else {
+                i++;
+            }
+        }
+        return additional_bulbs;
+    }
+}
+//   Time = O(n)  space = O(1)
+
+
+=========================================== C++  ===========================================
+class Solution {
+public:
+    int minLights(vector<int>& lights) {
+        int n = lights.size();
+
+        int farthest_right = -1;
+
+        for (int i = 0; i < n; i++) {
+            if (lights[i] > 0) {
+                farthest_right = max(farthest_right, i + lights[i]);
+            }
+            else if (i <= farthest_right) {
+                lights[i] = -1;
+            }
+        }
+
+        int farthest_left = n;
+
+        for (int i = n - 1; i >= 0; i--) {
+            if (lights[i] > 0) {
+                farthest_left = min(farthest_left, i - lights[i]);
+            }
+            else if (i >= farthest_left) {
+                lights[i] = -1;
+            }
+        }
+
+        int additional_bulbs = 0;
+        int i = 0;
+
+        while (i < n) {
+            if (lights[i] == 0) {
+                additional_bulbs++;
+                i += 3;
+            }
+            else {
+                i++;
+            }
+        }
+
+        return additional_bulbs;
+    }
+};
+=========================================== C ===========================================
+
+
+int minLights(int* lights, int lightsSize) {
+    int n = lightsSize;
+
+    int farthest_right = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (lights[i] > 0) {
+            int right = i + lights[i];
+
+            if (right > farthest_right) {
+                farthest_right = right;
+            }
+        }
+        else if (i <= farthest_right) {
+            lights[i] = -1;
+        }
+    }
+
+    int farthest_left = n;
+
+    for (int i = n - 1; i >= 0; i--) {
+        if (lights[i] > 0) {
+            int left = i - lights[i];
+
+            if (left < farthest_left) {
+                farthest_left = left;
+            }
+        }
+        else if (i >= farthest_left) {
+            lights[i] = -1;
+        }
+    }
+
+    int additional_bulbs = 0;
+    int i = 0;
+
+    while (i < n) {
+        if (lights[i] == 0) {
+            additional_bulbs++;
+            i += 3;
+        }
+        else {
+            i++;
+        }
+    }
+
+    return additional_bulbs;
+}
+
+
+
+=========================================== python3 ===========================================
+class Solution:
+    def minLights(self, lights):
+        n = len(lights)
+
+        farthest_right = -1
+
+        for i in range(n):
+            if lights[i] > 0:
+                farthest_right = max(farthest_right, i + lights[i])
+            elif i <= farthest_right:
+                lights[i] = -1
+
+        farthest_left = n
+
+        for i in range(n - 1, -1, -1):
+            if lights[i] > 0:
+                farthest_left = min(farthest_left, i - lights[i])
+            elif i >= farthest_left:
+                lights[i] = -1
+
+        additional_bulbs = 0
+        i = 0
+
+        while i < n:
+            if lights[i] == 0:
+                additional_bulbs += 1
+                i += 3
+            else:
+                i += 1
+
+        return additional_bulbs
+
