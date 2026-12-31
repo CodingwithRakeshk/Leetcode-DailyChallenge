@@ -1,0 +1,87 @@
+======================================================== Java================================================
+class Solution {
+    public String kthDistinct(String[] arr, int k) {
+        HashMap<String,Integer> map= new HashMap();
+        for(String word:arr){
+            map.put(word,map.getOrDefault(word,0)+1);
+        }
+        for(String s:arr){
+            if(map.get(s)==1){
+                k--;
+            }
+            if(k==0){
+                return s;
+            }
+        }
+        return "";
+    }
+}
+
+
+======================================================== C++================================================
+
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string, int> map;
+        for (int i = 0; i < arr.size(); i++) {
+            if (map.find(arr[i]) == map.end()) {
+                map[arr[i]] = 1;
+            } else {
+                map[arr[i]]++;
+            }
+        }
+        for (int i = 0; i < arr.size(); i++) {
+            if (map[arr[i]] != 1) {
+                continue;
+            }
+            k--;
+            if (k == 0) {
+                return arr[i];
+            }
+        }
+        return "";
+    }
+};
+
+
+======================================================== C================================================
+
+char* kthDistinct(char** arr, int arrSize, int k) {
+        for (int i = 0; i < arrSize; i++) {
+        int cnt = 0;
+        for (int j = 0; j < arrSize; j++) {
+            if (strcmp(arr[i], arr[j]) == 0) cnt++;
+        }
+        if (cnt == 1) {
+            k--;
+            if (k == 0) return arr[i];
+        }
+    }
+    return "";
+}
+
+
+
+======================================================== Python ================================================
+
+
+
+class Solution:
+    def kthDistinct(self, arr: List[str], k: int) -> str:
+        map = {}
+
+        for word in arr:
+            map[word] = map.get(word, 0) + 1
+
+        for s in arr:
+            if map[s] == 1:
+                k -= 1
+            if k == 0:
+                return s
+
+        return ""
+
+
+
+
